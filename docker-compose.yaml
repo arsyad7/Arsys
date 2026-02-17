@@ -1,0 +1,154 @@
+version: '3.9'
+
+networks:
+  arsys-network:
+    driver: bridge
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: arsys-postgres
+    restart: always
+    networks:
+      - arsys-network
+    environment:
+      POSTGRES_USER: arsys
+      POSTGRES_PASSWORD: arsys123
+      POSTGRES_DB: arsys
+    ports:
+      - "55432:5432"
+    volumes:
+      - arsys_pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arsys"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: arsys-ollama
+    restart: always
+    networks:
+      - arsys-network
+    ports:
+      - "11434:11434"
+    volumes:
+      - arsys_ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  loki:
+    image: grafana/loki:3.3.2
+    container_name: arsys-loki
+    restart: always
+    networks:
+      - arsys-network
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./loki-config.yaml:/etc/loki/local-config.yaml
+      - arsys_loki:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--output-document=/dev/null", "http://localhost:3100/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  promtail:
+    image: grafana/promtail:3.3.2
+    container_name: arsys-promtail
+    restart: always
+    networks:
+      - arsys-network
+    volumes:
+      - ./promtail-config.yaml:/etc/promtail/config.yaml
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command: -config.file=/etc/promtail/config.yaml
+    depends_on:
+      loki:
+        condition: service_healthy
+
+  sample-app:
+    build:
+      context: ./sample-app
+      dockerfile: Dockerfile
+    container_name: arsys-sample-app
+    restart: always
+    networks:
+      - arsys-network
+    environment:
+      - APP_NAME=arsys-sample-app
+      - NAMESPACE=test
+    labels:
+      logging: "promtail"
+      namespace: "test"
+      pod_name: "arsys-sample-app"
+    depends_on:
+      - promtail
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: arsys-api
+    restart: always
+    networks:
+      - arsys-network
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=arsys
+      - DB_PASSWORD=arsys123
+      - DB_NAME=arsys
+      - DB_SSLMODE=disable
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_TIMEOUT_SECONDS=300
+      - EMBEDDING_MODEL=nomic-embed-text
+      - LLM_MODEL=llama3.2
+      - SERVER_PORT=8080
+      - LOG_LEVEL=info
+      - RAG_TOP_K=5
+      - RAG_SIMILARITY_THRESHOLD=0.7
+      - RAG_CODE_TOP_K=3
+      - RAG_CODE_SIMILARITY_THRESHOLD=0.6
+      - INGESTION_MAX_FILE_SIZE=1048576
+      - INGESTION_BATCH_SIZE=50
+      - INGESTION_MAX_CHUNK_LINES=60
+      - INGESTION_WORKERS=5
+      - LOKI_BASE_URL=http://loki:3100
+      - LOKI_QUERY_LIMIT=500
+      - WATCHER_ENABLED=true
+      - WATCHER_INTERVAL_SECONDS=60
+      - WATCHER_NAMESPACES=test
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-}
+    volumes:
+      - .:/workspace/ai-cad:ro
+      - D:\Ulysses\Users-Portal:/workspace/users-portal:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      loki:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  arsys_pgdata:
+  arsys_ollama:
+  arsys_loki:
