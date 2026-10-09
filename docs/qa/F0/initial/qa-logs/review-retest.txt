@@ -1,0 +1,19 @@
+Review finding: ingestion request used internal Event, requiring server-owned event_id and received_at.
+Commands: GOCACHE redirected to %TEMP%\arsys-f0-qa-cache; `go test ./internal/contracts/v1 -count=1`; `go vet ./internal/contracts/v1`.
+Exit: 0.
+Independent probe: valid EventInput materialized server identity/scope/receipt time (`valid_input_materializes_server_identity=true`); caller-supplied event_id/source_id/project_id/received_at rejected (`caller_server_fields_rejected=true`). Temporary probe source was removed.
+
+Review finding: PostgreSQL harness allowed arbitrary endpoint hosts based only on DB name.
+Command: `go test ./internal/testutil -run 'TestHTTPStubRecordsMoreThanThirtyTwoRequestsWithoutLoss|TestF0DatabaseURL' -count=1 -v`.
+Exit: 0. Remote host, private network, localhost alias, wrong port, wrong DB, role, and password rejected. Only canonical loopback target accepted.
+Negative integration invocation with ARSYS_F0_TEST_DATABASE_URL pointing at `db.example.test:55440/arsys_f0_test` exited 1 immediately with `refusing unsafe F0 database target: F0 database endpoint must be 127.0.0.1:55440 with the dedicated arsys_f0 user`; it failed before ConnectConfig/CREATE EXTENSION.
+Negative wrapper invocation with the same noncanonical URL exited 1 with `Refusing any database URL except the dedicated loopback F0 endpoint.`; Go test was not invoked.
+
+Review finding: HTTP stub dropped requests after a 32-request channel filled.
+Automated regression: `TestHTTPStubRecordsMoreThanThirtyTwoRequestsWithoutLoss` passed with 40 requests and exact body/header assertions.
+Independent concurrent probe sent 40 POSTs in parallel; output `concurrent_requests=40 recorded=40 loss_or_duplicate=false`.
+
+Real integration harness rerun: `ARSYS_F0_TEST_DATABASE_URL=postgres://arsys_f0:arsys_f0_local_only@127.0.0.1:55440/arsys_f0_test?sslmode=disable`, then `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\f0-harness.ps1` — exit 0. PostgreSQL 16.12, pgvector 0.8.1; vector operator, synthetic Git fixture, clock/fault, HTTP script, 40-request regression, and safe-target tests passed.
+
+Full regression: `go test ./... -count=1` with the canonical dedicated URL and `go vet ./...` — both exit 0.
+Corpus rerun: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File docs\f0\validate-heldout-corpus.ps1` — exit 0; independent manifest recomputation found all 10 SHA-256 entries matched.

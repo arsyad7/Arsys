@@ -1,0 +1,9 @@
+Command: powershell.exe -NoProfile -ExecutionPolicy Bypass -File docs\f0\validate-heldout-corpus.ps1
+Exit: 0
+Output: Validated 60 unique held-out rows; distribution dependency_config=10, insufficient_or_mismatch=10, no_stack_known=10, resilience_replay_overload=10, stack_trace_known=20.
+Validator reported all fixture manifest anchors, corpus evidence files/ranges/symbols/quotes/config values, revision labels, and stack frame lines matched fixture files.
+
+Independent PowerShell manifest check recomputed all 10 SHA-256 entries from testdata/corpus/manifest-v1.0.1.json. Result: all match.
+Corpus version: 1.0.1; date: 2026-10-10; tuning/model evaluation usage: none.
+Answerable counts: dependency_config=5/10, insufficient_or_mismatch=0/10, no_stack_known=10/10, resilience_replay_overload=0/10, stack_trace_known=20/20.
+Unique case IDs: 60. Schema/label sanity check: 0 issues.

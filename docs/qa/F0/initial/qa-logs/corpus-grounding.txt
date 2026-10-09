@@ -1,0 +1,6 @@
+Check: PowerShell JSONL parse, required category counts, and physical expected.evidence path/line/quote checks against synthetic repository fixture files.
+Rows: 60
+Categories: stack_trace_known=20; no_stack_known=10; dependency_config=10; insufficient_or_mismatch=10; resilience_replay_overload=10
+Grounding finding: ST-001 expected quote ErrGatewayUnavailable at internal/payment/charge.go:7; actual v1.4.0 line 7 is `func Charge() error {`, and line 8 is `return ErrGatewayUnavailable`.
+Additional contract anchor finding: docs/f0/corpus-contract.md says Retryable is line 13 in v1.4.1; actual declaration is line 11.
+The initial checker treated nested YAML key names such as database.max_attempts as literal line text and reported false positives; those were discarded after direct fixture inspection. The quote/line mismatch above is a true mismatch.

@@ -1,0 +1,13 @@
+Command: $env:GOCACHE = Join-Path $env:TEMP 'arsys-f0-qa-cache'; go test ./internal/contracts/v1 -count=1
+Exit: 0
+Output: ok github.com/arsyakaukabi/ai-cad/internal/contracts/v1 0.373s
+
+Command: go vet ./internal/contracts/v1
+Exit: 0
+
+Independent reproducer output:
+risky_without_precondition accepted=false expected=false
+risky_with_precondition accepted=true expected=true
+read_only_without_precondition accepted=true expected=true
+
+Temporary reproducer source was removed after execution.

@@ -1,0 +1,19 @@
+Command: $env:GOCACHE = Join-Path $env:TEMP 'arsys-f0-qa-cache'; powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\f0-harness.ps1
+Exit: 0
+Environment: Windows/amd64, Go 1.24.0, dedicated container arsys-f0-postgres, PostgreSQL 16.12, pgvector 0.8.1.
+
+=== RUN   TestSyntheticGitFixtures
+    fixtures_test.go:30: payments-api v1.4.0=e19f3b9
+    fixtures_test.go:30: payments-api v1.4.1=601bbdb
+--- PASS: TestSyntheticGitFixtures (0.47s)
+=== RUN   TestControllableClockAndFaults
+--- PASS: TestControllableClockAndFaults (0.00s)
+=== RUN   TestHTTPStubUsesLocalScriptedResponses
+--- PASS: TestHTTPStubUsesLocalScriptedResponses (0.00s)
+=== RUN   TestPostgresPgvector
+    postgres_test.go:46: database=arsys_f0_test postgres=16.12 (Debian 16.12-1) pgvector=0.8.1 vector_operator=PASS
+--- PASS: TestPostgresPgvector (0.01s)
+PASS
+ok github.com/arsyakaukabi/ai-cad/internal/testutil 1.221s
+
+No Compose teardown was executed by QA.

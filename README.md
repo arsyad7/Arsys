@@ -1,5 +1,18 @@
 # AI-Cad RAG Backend Service
 
+## Dokumentasi Refactor Arsys
+
+Scope target Arsys: mendeteksi/mengelompokkan error, menemukan bukti kode, menyusun dugaan root cause atau solusi, lalu mengirim notifikasi. Penanganan dan penyelesaian masalah dilakukan manusia di luar produk.
+
+- [Requirement v2](docs/REFACTOR_REQUIREMENTS.md) — scope aktif, FR/NFR, dan acceptance criteria.
+- [Arsitektur](docs/ARCHITECTURE.md) — komponen, state, API, registry job, serta default operasional.
+- [Codebase jobs](docs/CODEBASE_JOBS.md) — acquisition, text/semantic indexing, dan retrieval evidence.
+- [Development plan F0–F7](docs/DEVELOPMENT_PLAN.md) — fitur, dependency, test/gate, dan status fase.
+- [QA strategy](docs/QA_STRATEGY.md) — QA, bug-fix/retest, independent code review, dan bukti kelulusan.
+- [Review historis dan keputusan](docs/PRODUCT_ENGINEERING_REVIEW.md) — asal usulan serta disposisi scope terbaru.
+
+Dokumen tersebut adalah patokan development, bukan klaim fitur sudah selesai. Fase berikutnya hanya dimulai setelah fase sebelumnya lulus QA dan review. Bagian README di bawah masih memuat dokumentasi awal layanan RAG FAQ dan belum sepenuhnya mencerminkan kode saat ini.
+
 Knowledge Base RAG (Retrieval-Augmented Generation) backend service built with Go, PostgreSQL pgvector, and Ollama. This service enables intelligent question-answering over company FAQ documents using vector embeddings and LLM generation.
 
 ## Features

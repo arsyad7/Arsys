@@ -1,0 +1,1 @@
+{"payload_version":1,"analysis_id":"a-01","generation":1,"evidence_bundle_id":"b-01","summary":"Unsupported claim","category":"application","hypotheses":[{"cause":"A made-up cause","evidence_ids":["code-outside-bundle"],"confidence":"high"}],"diagnostic_steps":[],"temporary_mitigation":[],"proposed_fixes":[],"verification_steps":[],"missing_information":[]}

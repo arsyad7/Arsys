@@ -1,0 +1,3 @@
+﻿database:
+  connect_timeout: 3s
+  max_attempts: 3

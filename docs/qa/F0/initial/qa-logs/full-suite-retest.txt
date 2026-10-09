@@ -1,0 +1,8 @@
+Command: go test ./... -count=1 with ARSYS_F0_TEST_DATABASE_URL=postgres://arsys_f0:arsys_f0_local_only@127.0.0.1:55440/arsys_f0_test?sslmode=disable and GOCACHE redirected to %TEMP%\arsys-f0-qa-cache
+Exit: 0
+Output: all packages passed; internal/contracts/v1 and internal/testutil tests passed. Other legacy packages reported [no test files].
+
+Command: go vet ./...
+Exit: 0, no diagnostics.
+
+An invocation of go test ./... without ARSYS_F0_TEST_DATABASE_URL had exit 1 with the intentional diagnostic `BLOCKED: set ARSYS_F0_TEST_DATABASE_URL to the dedicated arsys_f0_* database from compose.f0.yaml`. It was rerun with the dedicated isolated DB above and passed; the blocked attempt is retained here for environment transparency.

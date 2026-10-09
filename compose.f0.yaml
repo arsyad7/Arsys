@@ -1,0 +1,14 @@
+﻿services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: arsys_f0_test
+      POSTGRES_USER: arsys_f0
+      POSTGRES_PASSWORD: arsys_f0_local_only
+    ports:
+      - "127.0.0.1:55440:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arsys_f0 -d arsys_f0_test"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

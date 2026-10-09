@@ -1,0 +1,12 @@
+Compose config: docker compose -p arsys-f0 -f compose.f0.yaml config --format json
+Observed project: arsys-f0; network: arsys-f0_default; PostgreSQL published on 127.0.0.1:55440.
+Wrapper: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\f0-compose.ps1 ps
+Observed: arsys-f0-postgres-1, healthy, 127.0.0.1:55440->5432/tcp.
+Docker inspect container labels: com.docker.compose.project=arsys-f0. Attached network: arsys-f0_default only.
+Docker inspect network labels: arsys-f0_default has project arsys-f0; ai-cad_default has project ai-cad.
+
+Command: $env:GOCACHE = Join-Path $env:TEMP 'arsys-f0-qa-cache'; powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\f0-harness.ps1
+Exit: 0
+Output: TestSyntheticGitFixtures PASS (two payment commits, one monorepo commit); TestControllableClockAndFaults PASS; TestHTTPStubUsesLocalScriptedResponses PASS; TestPostgresPgvector PASS.
+Database: arsys_f0_test; PostgreSQL 16.12; pgvector 0.8.1; vector_operator=PASS.
+No Compose teardown was run.

@@ -1,0 +1,24 @@
+{
+  "corpus_version": "1.0.1",
+  "corpus_file": "held-out-v1.jsonl",
+  "corpus_sha256": "ff603c2d1665009525ac080f326101cb276a0827d12eff8eebaa6ead0adcd5cd",
+  "source_checkout_baseline": "ac99e1e",
+  "fixture_source_is_worktree_data": true,
+  "change_note": "2026-10-10: Corrected ST-001 return-expression evidence from an invalid line/quote pair to internal/payment/charge.go:8; corrected stale Retryable declaration reference from line 13 to actual line 11 and recorded return-true body at line 12; added explicit physical source anchors to fixture.json. Case IDs, category distribution, inputs, expected labels, and rubric were not changed.",
+  "tuning_or_model_evaluation_usage": "none; corpus was not used for prompt/ranking/model tuning and no LLM/retrieval quality run has been performed",
+  "validation_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File docs/f0/validate-heldout-corpus.ps1",
+  "validation_log": "docs/qa/F0/initial/corpus-anchor-validation-v1.0.1.log",
+  "validation_exit_code": 0,
+  "files_sha256": {
+    "testdata/corpus/held-out-v1.jsonl": "ff603c2d1665009525ac080f326101cb276a0827d12eff8eebaa6ead0adcd5cd",
+    "testdata/repositories/fixture.json": "3b70cba02dfb440f37226fd36ee52098d84d838ead3ff4b9c12e11e1e4f6aa06",
+    "testdata/repositories/payments-api/v1.4.0/internal/payment/charge.go": "7344ef2196a27101c96a862a1db43c9731f5e376c53889c1539f3ae379256dea",
+    "testdata/repositories/payments-api/v1.4.0/config/database.yaml": "4f46bc1a089170f5ec431fb2d13fd6a6987e058950965adbc50c6651e9444bb7",
+    "testdata/repositories/payments-api/v1.4.1/internal/payment/charge.go": "913f408fb242801ffdb086ebb9732538a70421cef746bcba6eb4a057579f4648",
+    "testdata/repositories/payments-api/v1.4.1/config/database.yaml": "a03513ecd1e1792a3cce1df4ee77d68c4e59e66d8904ffd07124e159b569876f",
+    "testdata/repositories/platform-monorepo/services/billing/handler.go": "6e06df154e9ec5b8c66b23b6e28e3e9d6e33319c0e0caeb5b2ae3c02721df6d4",
+    "testdata/repositories/platform-monorepo/services/ledger/writer.go": "0694f5068986b1e0888db9b5d4b7abef51d6ce79cd77d825ca28c41f10161fd9",
+    "docs/f0/corpus-contract.md": "ff55ff39a09aee81d97a668790ef3affdde5cafb5a98be28bd5bf67d10fabcc4",
+    "docs/f0/validate-heldout-corpus.ps1": "aa184f8d0eaa58e9b1b6dfe2ebe0978b0be151fb5590c0939e1952af4f244e49"
+  }
+}

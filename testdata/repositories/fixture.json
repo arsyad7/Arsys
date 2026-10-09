@@ -1,0 +1,48 @@
+{
+  "repositories": [
+    {
+      "name": "payments-api",
+      "commits": ["v1.4.0", "v1.4.1"],
+      "frames": [
+        {"path": "internal/payment/charge.go", "line": 7, "symbol": "Charge", "error": "gateway connection refused"}
+      ],
+      "config": {
+        "path": "config/database.yaml",
+        "v1_4_0": {"connect_timeout_line": 2, "connect_timeout": "1s", "max_attempts_line": 3, "max_attempts": 0},
+        "v1_4_1": {"connect_timeout_line": 2, "connect_timeout": "3s", "max_attempts_line": 3, "max_attempts": 3}
+      },
+      "source_anchors": {
+        "v1.4.0": [
+          {"path": "internal/payment/charge.go", "line": 5, "symbol": "ErrGatewayUnavailable", "quote": "var ErrGatewayUnavailable = errors.New(\"gateway connection refused\")"},
+          {"path": "internal/payment/charge.go", "start_line": 7, "end_line": 9, "symbol": "Charge", "quote_line": 8, "quote": "return ErrGatewayUnavailable"},
+          {"path": "config/database.yaml", "line": 2, "key": "connect_timeout", "value": "1s"},
+          {"path": "config/database.yaml", "line": 3, "key": "max_attempts", "value": "0"}
+        ],
+        "v1.4.1": [
+          {"path": "internal/payment/charge.go", "line": 5, "symbol": "ErrGatewayUnavailable", "quote": "var ErrGatewayUnavailable = errors.New(\"gateway connection refused\")"},
+          {"path": "internal/payment/charge.go", "start_line": 7, "end_line": 9, "symbol": "Charge", "quote_line": 8, "quote": "return ErrGatewayUnavailable"},
+          {"path": "internal/payment/charge.go", "start_line": 11, "end_line": 13, "symbol": "Retryable", "quote_line": 12, "quote": "return true"},
+          {"path": "config/database.yaml", "line": 2, "key": "connect_timeout", "value": "3s"},
+          {"path": "config/database.yaml", "line": 3, "key": "max_attempts", "value": "3"}
+        ]
+      }
+    },
+    {
+      "name": "platform-monorepo",
+      "commits": ["mono-2026-01"],
+      "services": ["services/billing", "services/ledger"],
+      "frames": [
+        {"path": "services/billing/handler.go", "line": 3, "symbol": "HandleInvoice"},
+        {"path": "services/unknown/worker.go", "line": 42, "mapping": "missing"},
+        {"path": "services/ledger/writer.go", "line": 3, "symbol": "WriteEntry", "error": "ledger write failed"}
+      ],
+      "source_anchors": {
+        "mono-2026-01": [
+          {"path": "services/billing/handler.go", "start_line": 3, "end_line": 5, "symbol": "HandleInvoice", "quote_line": 4, "quote": "return nil"},
+          {"path": "services/ledger/writer.go", "start_line": 3, "end_line": 5, "symbol": "WriteEntry", "quote_line": 4, "quote": "return nil"},
+          {"path": "services/unknown/worker.go", "line": 42, "mapping": "missing", "physical_file_exists": false}
+        ]
+      }
+    }
+  ]
+}

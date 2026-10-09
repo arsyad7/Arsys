@@ -1,0 +1,10 @@
+Command: $env:GOCACHE = Join-Path $env:TEMP 'arsys-f0-qa-cache'; go test ./internal/contracts/v1
+Exit: 0
+Output: ok github.com/arsyakaukabi/ai-cad/internal/contracts/v1 0.288s
+
+Command: go vet ./internal/contracts/v1
+Exit: 0
+
+Command: isolated Go reproducer calling Diagnosis.Validate with valid log evidence and Action{Description:"Restart service", Risk:"state_change", Preconditions:[]}
+Output: accepted_empty_preconditions=true
+Temporary reproducer was removed after execution.
